@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>시안 A · 따뜻한 자연주의 - 농부직송</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #FAF6EE;
+    color: #2A2A2A;
+    line-height: 1.5;
+  }
+  .handwrite { font-family: 'Gaegu', cursive; }
+
+  /* 띠배너 */
+  .top-bar {
+    background: #2E7D32;
+    color: #fff;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* 헤더 */
+  header {
+    background: #FAF6EE;
+    border-bottom: 1px solid #E5DFD0;
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: #2E7D32;
+    letter-spacing: -1px;
+  }
+  .logo span { color: #E53935; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a {
+    text-decoration: none;
+    color: #2A2A2A;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  nav a.point { color: #E53935; font-weight: 700; }
+  .icons { display: flex; gap: 18px; font-size: 20px; }
+
+  /* 히어로 */
+  .hero {
+    display: grid;
+    grid-template-columns: 6fr 4fr;
+    gap: 24px;
+    padding: 40px 60px;
+  }
+  .hero-left {
+    background: linear-gradient(135deg, rgba(46,125,50,0.4), rgba(0,0,0,0.5)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200');
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    padding: 60px 50px;
+    color: #fff;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-left .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    width: fit-content;
+    backdrop-filter: blur(8px);
+  }
+  .hero-left h1 {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -1.5px;
+  }
+  .hero-left p {
+    font-size: 17px;
+    opacity: 0.92;
+    margin-bottom: 28px;
+  }
+  .cta {
+    background: #fff;
+    color: #2E7D32;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  /* 오늘 수확 캘린더 */
+  .harvest {
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .harvest h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .harvest .date {
+    color: #6B6B6B;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .harvest-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed #E5DFD0;
+  }
+  .harvest-card:last-child { border-bottom: none; }
+  .harvest-card img {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+  .harvest-card .info { flex: 1; }
+  .harvest-card .info b { display: block; font-size: 15px; }
+  .harvest-card .info small { color: #6B6B6B; font-size: 12px; }
+  .d-day {
+    background: #E53935;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .timer {
+    background: #FFF3E0;
+    color: #E53935;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  /* 카테고리 */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 16px;
+    padding: 30px 60px;
+  }
+  .cat {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .cat:hover { transform: translateY(-4px); }
+  .cat .emoji { font-size: 36px; }
+  .cat .label { font-size: 14px; margin-top: 8px; font-weight: 500; }
+  .cat.point { background: #FFF3E0; }
+  .cat.point .label { color: #E53935; font-weight: 700; }
+
+  /* 오늘의 농부 */
+  .farmer-section {
+    padding: 60px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    letter-spacing: -1px;
+  }
+  .section-sub {
+    color: #6B6B6B;
+    margin-bottom: 28px;
+  }
+  .farmer-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 5fr 5fr;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+  .farmer-photo {
+    background: url('https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=800') center/cover;
+    min-height: 380px;
+    position: relative;
+  }
+  .farmer-photo .play {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    background: rgba(255,255,255,0.9);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .farmer-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .farmer-info .label {
+    color: #2E7D32;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .farmer-info h3 {
+    font-size: 26px;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .farmer-quote {
+    font-size: 22px;
+    color: #2E7D32;
+    margin: 16px 0 24px;
+    line-height: 1.4;
+  }
+  .farmer-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .product-mini {
+    background: #FAF6EE;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .product-mini .emoji { font-size: 28px; }
+  .product-mini b { display: block; margin-top: 4px; }
+  .ask-btn {
+    background: #2E7D32;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  /* 못난이 마켓 */
+  .ugly-section {
+    padding: 60px;
+    background: #FFF8E7;
+  }
+  .ugly-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+  .esg-counter {
+    background: #2E7D32;
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 16px;
+    text-align: right;
+  }
+  .esg-counter b { font-size: 24px; }
+  .esg-counter small { display: block; opacity: 0.9; }
+  .ugly-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .ugly-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .ugly-card .img {
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .ugly-card .discount {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: #E53935;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .ugly-card .body { padding: 12px; }
+  .ugly-card .name { font-size: 13px; font-weight: 600; }
+  .ugly-card .farmer { font-size: 11px; color: #6B6B6B; margin: 4px 0; }
+  .ugly-card .price { font-size: 14px; font-weight: 800; color: #E53935; }
+  .ugly-card .original { color: #999; text-decoration: line-through; font-size: 11px; margin-right: 4px; }
+
+  .footer-note {
+    text-align: center;
+    padding: 40px;
+    color: #6B6B6B;
+    font-size: 14px;
+    border-top: 1px solid #E5DFD0;
+  }
+  .footer-note b { color: #2E7D32; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">🌱  오늘 수확 · 내일 도착 · 농부 직송  🌱</div>
+
+<header>
+  <div class="logo">농부<span>·</span>직송</div>
+  <nav>
+    <ul>
+      <li><a href="#">채소</a></li>
+      <li><a href="#">과일</a></li>
+      <li><a href="#">곡물</a></li>
+      <li><a href="#">축수산</a></li>
+      <li><a href="#">가공식품</a></li>
+      <li><a href="#" class="point">1인가구</a></li>
+      <li><a href="#" class="point">못난이마켓</a></li>
+      <li><a href="#">농부이야기</a></li>
+    </ul>
+  </nav>
+  <div class="icons">🔍 👤 🛒</div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="badge">📍 강원도 평창 · 김OO 농부</span>
+    <h1>오늘 새벽,<br>농부가 직접 수확했습니다</h1>
+    <p>주문하면 농부가 수확합니다.<br>가장 신선한 그 순간을 그대로 식탁까지.</p>
+    <button class="cta">오늘의 수확 보러가기 →</button>
+  </div>
+  <div class="harvest">
+    <h3>📅 오늘 수확 캘린더</h3>
+    <div class="date">2026년 4월 26일 (일)</div>
+    <div class="harvest-card">
+      <img src="https://images.unsplash.com/photo-1546470427-0e7e9d8f0e1f?w=200">
+      <div class="info"><b>평창 친환경 토마토</b><small>김OO 농부</small></div>
+      <span class="d-day">D-0</span>
+    </div>
+    <div class="harvest-card">
+      <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200">
+      <div class="info"><b>제주 한라봉</b><small>박OO 농부</small></div>
+      <span class="d-day">D-0</span>
+    </div>
+    <div class="harvest-card">
+      <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=200">
+      <div class="info"><b>해남 꿀고구마</b><small>이OO 농부</small></div>
+      <span class="d-day">D-0</span>
+    </div>
+    <div class="timer">⏰ 오늘 수확분 마감까지 03:24:11</div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="cat"><div class="emoji">🥬</div><div class="label">채소</div></div>
+  <div class="cat"><div class="emoji">🍎</div><div class="label">과일</div></div>
+  <div class="cat"><div class="emoji">🌾</div><div class="label">쌀·잡곡</div></div>
+  <div class="cat"><div class="emoji">🥩</div><div class="label">축산</div></div>
+  <div class="cat"><div class="emoji">🐟</div><div class="label">수산</div></div>
+  <div class="cat"><div class="emoji">🥫</div><div class="label">가공식품</div></div>
+  <div class="cat point"><div class="emoji">🍱</div><div class="label">1인가구</div></div>
+  <div class="cat point"><div class="emoji">🥕</div><div class="label">못난이</div></div>
+</section>
+
+<section class="farmer-section">
+  <h2 class="section-title">오늘의 농부</h2>
+  <p class="section-sub">매일 한 명의 농부를 만나보세요</p>
+  <div class="farmer-card">
+    <div class="farmer-photo">
+      <span class="play">▶ 30초 인터뷰 보기</span>
+    </div>
+    <div class="farmer-info">
+      <span class="label">FARMER OF THE DAY</span>
+      <h3>강원도 평창 · 토마토 25년차<br>김OO 농부</h3>
+      <p class="farmer-quote handwrite">"올해는 비가 적어<br>당도가 더 높아요 🍅"</p>
+      <div class="farmer-products">
+        <div class="product-mini"><div class="emoji">🍅</div><b>대추 토마토</b><div>9,800원</div></div>
+        <div class="product-mini"><div class="emoji">🍅</div><b>완숙 토마토</b><div>12,500원</div></div>
+        <div class="product-mini"><div class="emoji">🥗</div><b>샐러드 세트</b><div>14,900원</div></div>
+      </div>
+      <button class="ask-btn">💬 농부에게 1:1 질문하기</button>
+    </div>
+  </div>
+</section>
+
+<section class="ugly-section">
+  <div class="ugly-header">
+    <div>
+      <h2 class="section-title">못난이 마켓 🥕</h2>
+      <p class="section-sub">맛은 똑같아요. 모양만 못났을 뿐.</p>
+    </div>
+    <div class="esg-counter">
+      <b>지금까지 12.4톤</b>
+      <small>음식물 쓰레기를 줄였어요</small>
+    </div>
+  </div>
+  <div class="ugly-grid">
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400')">
+        <span class="discount">-40%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 한라봉 3kg</div>
+        <div class="farmer">제주 박OO 농부</div>
+        <div class="price"><span class="original">25,000</span>15,000원</div>
+      </div>
+    </div>
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=400')">
+        <span class="discount">-35%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 고구마 2kg</div>
+        <div class="farmer">해남 이OO 농부</div>
+        <div class="price"><span class="original">18,000</span>11,700원</div>
+      </div>
+    </div>
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1546470427-0e7e9d8f0e1f?w=400')">
+        <span class="discount">-30%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 토마토 2kg</div>
+        <div class="farmer">평창 김OO 농부</div>
+        <div class="price"><span class="original">14,000</span>9,800원</div>
+      </div>
+    </div>
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1576181256399-834e3b3a49bf?w=400')">
+        <span class="discount">-40%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 사과 3kg</div>
+        <div class="farmer">청송 정OO 농부</div>
+        <div class="price"><span class="original">22,000</span>13,200원</div>
+      </div>
+    </div>
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400')">
+        <span class="discount">-35%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 양파 5kg</div>
+        <div class="farmer">창녕 최OO 농부</div>
+        <div class="price"><span class="original">12,000</span>7,800원</div>
+      </div>
+    </div>
+    <div class="ugly-card">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1447175008436-054170c2e979?w=400')">
+        <span class="discount">-30%</span>
+      </div>
+      <div class="body">
+        <div class="name">못난이 당근 2kg</div>
+        <div class="farmer">제주 한OO 농부</div>
+        <div class="price"><span class="original">9,000</span>6,300원</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  <b>시안 A · 따뜻한 자연주의</b><br>
+  베이지 + 그린 / 농부 사진 중심 / 손글씨 포인트 / 둥근 모서리
+</div>
+
+</body>
+</html>
